@@ -6,6 +6,13 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api/v1")
 public class PDController {
+
+    private final PDService pdService;
+
+    public PDController(PDService pdService) {
+        this.pdService = pdService;
+    }
+
     @GetMapping(path = {"", "/"})
     public String test() {
         return "Hello, world!";
@@ -18,6 +25,8 @@ public class PDController {
         System.out.println("File Original Name: " + file.getOriginalFilename());
         System.out.println("File content type: " + file.getContentType());
         System.out.println("File size: " + file.getSize());
+
+        pdService.extractAndSaveTransactions(file);
 
         return "file uploaded";
     }
