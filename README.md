@@ -3,7 +3,7 @@
 `statement-trail` is a backend project focused on parsing bank statement PDF files, storing extracted transaction data, and building analytical capabilities on top of it.
 
 This project is a continuation and redesign of my previous project:
-- [java-pdf-parser](https://github.com/Aum-kar/java-pdf-parser.git?utm_source=chatgpt.com)
+- [java-pdf-parser](https://github.com/Aum-kar/java-pdf-parser.git)
 
 The earlier project was built as a simple Maven quickstart application. As the scope grew, the structure became difficult to scale and maintain.  
 This project rebuilds the idea using Spring Boot with a cleaner and more extensible architecture.
@@ -20,8 +20,6 @@ This commit only contains:
 - PostgreSQL configuration support
 - PDF processing libraries
 - Base foundation for future development
-
-> No business logic has been implemented yet.
 
 ---
 
