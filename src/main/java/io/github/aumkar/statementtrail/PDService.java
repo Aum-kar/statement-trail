@@ -2,6 +2,7 @@ package io.github.aumkar.statementtrail;
 
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import technology.tabula.ObjectExtractor;
@@ -26,7 +27,7 @@ public class PDService {
         this.transactionRepository = transactionRepository;
     }
 
-    public void extractAndSaveTransactions(MultipartFile document) {
+    public void extractAndSaveTransactions(MultipartFile document) throws DataIntegrityViolationException {
         List<Transaction> transactions = new ArrayList<>();
         try {
             PDDocument pdf = Loader.loadPDF(document.getBytes());
@@ -58,18 +59,19 @@ public class PDService {
                             withdrawal = cells.get(5).isEmpty() ? BigDecimal.ZERO : new BigDecimal(cells.get(5));
                             balance = cells.get(6).isEmpty() ? BigDecimal.ZERO : new BigDecimal(cells.get(6));
 
-                            transactions.add(new Transaction(date, valueDate, description, cheque, deposit, withdrawal, balance));
+                            transactions.add(new Transaction(
+                                    date, valueDate, description, cheque, deposit, withdrawal, balance)
+                            );
                         } catch (Exception e) {
                             System.err.println("Failed to parse data: " + cells);
-                        } finally {
-                            transactionRepository.saveAll(transactions);
                         }
                     }
+                    transactionRepository.saveAll(transactions);
                 }
             }
             pdf.close();
         } catch (IOException e) {
-            System.err.println();
+            System.err.println(e.getMessage());
         }
     }
 

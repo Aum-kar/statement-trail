@@ -1,9 +1,6 @@
 package io.github.aumkar.statementtrail;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -15,6 +12,19 @@ import java.time.LocalDate;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(
+        uniqueConstraints = @UniqueConstraint(
+                columnNames = {
+                        "date",
+                        "valueDate",
+                        "description",
+                        "deposit",
+                        "withdrawal",
+                        "balance"
+                },
+                name = "unique_row_constraint"
+        )
+)
 public class Transaction {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
