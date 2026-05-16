@@ -10,16 +10,11 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class PDExceptionHandler {
-    /*
-    TODO: implement a method that will handle unique_row_constraints and sends proper response object
-
-     */
-
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<Map<String, Object>> uniqueRowException(DataIntegrityViolationException exception) {
         Map<String, Object> exceptionObject = new HashMap<>();
-        exceptionObject.put("Error class", exception.getClass());
-        exceptionObject.put("Error message", exception.getMessage());
+        exceptionObject.put("error", "DATA_INTEGRITY_VIOLATION");
+        exceptionObject.put("message", "Duplicate transaction detected");
         return ResponseEntity.badRequest().body(exceptionObject);
     }
 }

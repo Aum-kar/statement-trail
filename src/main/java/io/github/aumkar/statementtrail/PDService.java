@@ -1,5 +1,6 @@
 package io.github.aumkar.statementtrail;
 
+import io.github.aumkar.statementtrail.entity.Transaction;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.springframework.dao.DataIntegrityViolationException;
